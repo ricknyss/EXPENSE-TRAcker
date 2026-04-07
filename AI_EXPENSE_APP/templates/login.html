@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinAI — Student Budget Planner</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: #07090f;
+  color: #e2e8f0;
+  font-family: 'Nunito', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.orb {
+  position: fixed; border-radius: 50%; pointer-events: none;
+  filter: blur(120px); opacity: 0.4; z-index: 0;
+}
+.orb1 { width: 600px; height: 600px; top: -200px; left: -150px; background: radial-gradient(circle, rgba(34,211,160,0.2), transparent 70%); }
+.orb2 { width: 500px; height: 500px; bottom: -150px; right: -100px; background: radial-gradient(circle, rgba(192,132,252,0.15), transparent 70%); }
+.orb3 { width: 300px; height: 300px; top: 50%; right: 30%; background: radial-gradient(circle, rgba(96,165,250,0.08), transparent 70%); }
+
+.wrap {
+  position: relative; z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* LEFT PANEL */
+.left {
+  background: linear-gradient(135deg, #0d1117 0%, #0a1a14 100%);
+  border-right: 1px solid rgba(34,211,160,0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 56px;
+  position: relative;
+  overflow: hidden;
+}
+.left::before {
+  content: '';
+  position: absolute;
+  top: -100px; left: -100px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(34,211,160,0.08), transparent 70%);
+  border-radius: 50%;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 48px;
+}
+.brand-icon {
+  width: 52px; height: 52px;
+  background: linear-gradient(135deg, #22d3a0, #00b87a);
+  border-radius: 15px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  box-shadow: 0 0 30px rgba(34,211,160,0.35);
+}
+.brand-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.brand-name span { color: #22d3a0; }
+.brand-sub {
+  font-size: 0.7rem;
+  color: #3d5068;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 2px;
+}
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  margin-bottom: 18px;
+}
+.hero-title .accent { color: #22d3a0; }
+.hero-desc {
+  font-size: 1rem;
+  color: #8fa3bf;
+  line-height: 1.7;
+  margin-bottom: 40px;
+  max-width: 400px;
+}
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  transition: border-color 0.2s;
+}
+.feature:hover { border-color: rgba(34,211,160,0.2); }
+.feature-icon {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.feature-text strong { font-size: 0.875rem; font-weight: 700; display: block; margin-bottom: 2px; }
+.feature-text span { font-size: 0.75rem; color: #8fa3bf; }
+
+/* RIGHT PANEL */
+.right {
+  background: #0d1117;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 56px;
+}
+.auth-box {
+  width: 100%;
+  max-width: 400px;
+}
+.auth-tabs {
+  display: flex;
+  gap: 4px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 32px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.auth-tab {
+  flex: 1;
+  padding: 10px;
+  text-align: center;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: all 0.2s;
+  color: #8fa3bf;
+  border: none;
+  background: none;
+  font-family: 'Nunito', sans-serif;
+}
+.auth-tab.active {
+  background: #22d3a0;
+  color: #051a10;
+}
+.auth-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.auth-sub {
+  font-size: 0.875rem;
+  color: #8fa3bf;
+  margin-bottom: 28px;
+}
+.form-group { margin-bottom: 16px; }
+label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #8fa3bf;
+  margin-bottom: 7px;
+  letter-spacing: 0.3px;
+}
+input, select {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 12px 15px;
+  color: #e2e8f0;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+input:focus, select:focus {
+  border-color: #22d3a0;
+  background: rgba(34,211,160,0.04);
+}
+input::placeholder { color: #3d5068; }
+select option { background: #1a2235; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.btn-submit {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #22d3a0, #00b87a);
+  color: #051a10;
+  border: none;
+  border-radius: 11px;
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  margin-top: 8px;
+  letter-spacing: 0.3px;
+}
+.btn-submit:hover { opacity: 0.88; transform: translateY(-1px); }
+.btn-submit:active { transform: translateY(0); }
+.divider {
+  text-align: center;
+  color: #3d5068;
+  font-size: 0.75rem;
+  margin: 18px 0;
+  position: relative;
+}
+.divider::before, .divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 42%;
+  height: 1px;
+  background: rgba(255,255,255,0.07);
+}
+.divider::before { left: 0; }
+.divider::after { right: 0; }
+.error-msg {
+  background: rgba(248,113,113,0.12);
+  border: 1px solid rgba(248,113,113,0.3);
+  color: #f87171;
+  padding: 10px 14px;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  display: none;
+}
+.error-msg.show { display: block; }
+.success-msg {
+  background: rgba(34,211,160,0.12);
+  border: 1px solid rgba(34,211,160,0.3);
+  color: #22d3a0;
+  padding: 10px 14px;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  display: none;
+}
+.success-msg.show { display: block; }
+.form-section { display: none; }
+.form-section.active { display: block; animation: fadeUp 0.3s ease; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.spinner {
+  display: inline-block; width: 16px; height: 16px;
+  border: 2px solid rgba(5,26,16,0.3);
+  border-top-color: #051a10;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  vertical-align: middle; margin-right: 6px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.pw-wrap { position: relative; }
+.pw-toggle {
+  position: absolute; right: 12px; top: 50%;
+  transform: translateY(-50%);
+  background: none; border: none; cursor: pointer;
+  color: #3d5068; font-size: 0.9rem;
+  padding: 4px;
+}
+.pw-toggle:hover { color: #8fa3bf; }
+.footer-note {
+  text-align: center;
+  font-size: 0.72rem;
+  color: #3d5068;
+  margin-top: 24px;
+  line-height: 1.6;
+}
+@media (max-width: 768px) {
+  .wrap { grid-template-columns: 1fr; }
+  .left { display: none; }
+  .right { padding: 40px 24px; }
+}
+</style>
+</head>
+<body>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<div class="wrap">
+  <!-- LEFT HERO -->
+  <div class="left">
+    <div class="brand">
+      <div class="brand-icon">🎓</div>
+      <div>
+        <div class="brand-name">Fin<span>AI</span></div>
+        <div class="brand-sub">Student Budget Planner</div>
+      </div>
+    </div>
+
+    <h1 class="hero-title">
+      Smart money<br>decisions for<br><span class="accent">every student</span>
+    </h1>
+    <p class="hero-desc">
+      Track expenses, set budgets, achieve savings goals — with a built-in AI advisor that gives personalized advice based on your real data.
+    </p>
+
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon" style="background:rgba(34,211,160,0.15);">📊</div>
+        <div class="feature-text">
+          <strong>Real-time Budget Tracking</strong>
+          <span>Category-wise spending with visual progress bars</span>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon" style="background:rgba(96,165,250,0.15);">🤖</div>
+        <div class="feature-text">
+          <strong>AI Budget Advisor</strong>
+          <span>Smart warnings, tips & roadmap tailored to you</span>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon" style="background:rgba(251,191,36,0.15);">🏆</div>
+        <div class="feature-text">
+          <strong>Savings Goals & Roadmap</strong>
+          <span>Plan for laptop, trips, emergency fund & more</span>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon" style="background:rgba(192,132,252,0.15);">🗄️</div>
+        <div class="feature-text">
+          <strong>MongoDB Powered</strong>
+          <span>All data persisted — view in MongoDB Compass</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT AUTH -->
+  <div class="right">
+    <div class="auth-box">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Sign In</button>
+        <button class="auth-tab" id="tabRegister" onclick="switchTab('register')">Sign Up</button>
+      </div>
+
+      <div id="errorMsg" class="error-msg"></div>
+      <div id="successMsg" class="success-msg"></div>
+
+      <!-- LOGIN FORM -->
+      <div id="formLogin" class="form-section active">
+        <div class="auth-title">Welcome back 👋</div>
+        <div class="auth-sub">Sign in to your FinAI account</div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="pw-wrap">
+            <input type="password" id="loginPw" placeholder="Your password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+            <button class="pw-toggle" onclick="togglePw('loginPw', this)" tabindex="-1">👁</button>
+          </div>
+        </div>
+        <button class="btn-submit" id="loginBtn" onclick="doLogin()">Sign In →</button>
+        <div class="divider">or</div>
+        <div style="text-align:center;font-size:0.82rem;color:#8fa3bf;">
+          Don't have an account? <span style="color:#22d3a0;cursor:pointer;font-weight:700;" onclick="switchTab('register')">Create one free</span>
+        </div>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="formRegister" class="form-section">
+        <div class="auth-title">Create account 🎓</div>
+        <div class="auth-sub">Start your financial journey today</div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="regName" placeholder="Priya Sharma">
+          </div>
+          <div class="form-group">
+            <label>Year of Study</label>
+            <select id="regYear">
+              <option>1st Year</option><option>2nd Year</option>
+              <option>3rd Year</option><option>4th Year</option>
+              <option>PG / Masters</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="regEmail" placeholder="you@college.edu">
+        </div>
+        <div class="form-group">
+          <label>College / University</label>
+          <input type="text" id="regCollege" placeholder="e.g. COEP, Pune">
+        </div>
+        <div class="form-group">
+          <label>Monthly Income / Stipend (₹)</label>
+          <input type="number" id="regIncome" placeholder="e.g. 5000" min="0">
+        </div>
+        <div class="form-group">
+          <label>Password (min 6 characters)</label>
+          <div class="pw-wrap">
+            <input type="password" id="regPw" placeholder="Create a password" onkeydown="if(event.key==='Enter')doRegister()">
+            <button class="pw-toggle" onclick="togglePw('regPw', this)" tabindex="-1">👁</button>
+          </div>
+        </div>
+        <button class="btn-submit" id="registerBtn" onclick="doRegister()">Create Account →</button>
+        <div class="divider">or</div>
+        <div style="text-align:center;font-size:0.82rem;color:#8fa3bf;">
+          Already have an account? <span style="color:#22d3a0;cursor:pointer;font-weight:700;" onclick="switchTab('login')">Sign in</span>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        Your data is stored in your own MongoDB database.<br>
+        All expenses, budgets & goals are fully private to your account.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function switchTab(tab) {
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.form-section').forEach(f => f.classList.remove('active'));
+  document.getElementById('tab' + (tab === 'login' ? 'Login' : 'Register')).classList.add('active');
+  document.getElementById('form' + (tab === 'login' ? 'Login' : 'Register')).classList.add('active');
+  clearMessages();
+}
+
+function showError(msg) {
+  const el = document.getElementById('errorMsg');
+  el.textContent = msg;
+  el.classList.add('show');
+  document.getElementById('successMsg').classList.remove('show');
+}
+function showSuccess(msg) {
+  const el = document.getElementById('successMsg');
+  el.textContent = msg;
+  el.classList.add('show');
+  document.getElementById('errorMsg').classList.remove('show');
+}
+function clearMessages() {
+  document.getElementById('errorMsg').classList.remove('show');
+  document.getElementById('successMsg').classList.remove('show');
+}
+function setLoading(btnId, loading, text) {
+  const btn = document.getElementById(btnId);
+  btn.disabled = loading;
+  btn.innerHTML = loading ? `<span class="spinner"></span>${text}` : text;
+}
+function togglePw(id, btn) {
+  const inp = document.getElementById(id);
+  if (inp.type === 'password') { inp.type = 'text'; btn.textContent = '🙈'; }
+  else { inp.type = 'password'; btn.textContent = '👁'; }
+}
+
+async function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pw    = document.getElementById('loginPw').value;
+  if (!email || !pw) { showError('Please enter email and password.'); return; }
+  setLoading('loginBtn', true, 'Signing in...');
+  try {
+    const r = await fetch('/api/auth/login', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ email, password: pw })
+    });
+    const d = await r.json();
+    if (!r.ok) { showError(d.error || 'Login failed.'); return; }
+    showSuccess(`Welcome back, ${d.name}! Redirecting...`);
+    setTimeout(() => window.location.href = '/app', 800);
+  } catch(e) {
+    showError('Connection error. Is the server running?');
+  } finally {
+    setLoading('loginBtn', false, 'Sign In →');
+  }
+}
+
+async function doRegister() {
+  const name    = document.getElementById('regName').value.trim();
+  const email   = document.getElementById('regEmail').value.trim();
+  const college = document.getElementById('regCollege').value.trim();
+  const income  = document.getElementById('regIncome').value;
+  const pw      = document.getElementById('regPw').value;
+  const year    = document.getElementById('regYear').value;
+  if (!name || !email || !pw) { showError('Name, email and password are required.'); return; }
+  if (pw.length < 6) { showError('Password must be at least 6 characters.'); return; }
+  setLoading('registerBtn', true, 'Creating account...');
+  try {
+    const r = await fetch('/api/auth/register', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ name, email, password: pw, college, income: parseFloat(income)||0, year })
+    });
+    const d = await r.json();
+    if (!r.ok) { showError(d.error || 'Registration failed.'); return; }
+    showSuccess(`Account created! Welcome, ${d.name}! Redirecting...`);
+    setTimeout(() => window.location.href = '/app', 900);
+  } catch(e) {
+    showError('Connection error. Is the server running?');
+  } finally {
+    setLoading('registerBtn', false, 'Create Account →');
+  }
+}
+</script>
+</body>
+</html>
