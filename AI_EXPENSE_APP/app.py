@@ -577,7 +577,8 @@ def get_insights():
 
     insights.sort(key=lambda x: x.get('priority', 6))
     return jsonify(insights[:8])
-
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))
 # ─── Run ──────────────────────────────────────────────────────────────────────
 if __name__ == '__main__':
     print("🚀 FinAI — Smart Expense & Financial Planner for Students")
